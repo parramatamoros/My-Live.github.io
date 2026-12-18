@@ -1,74 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Navidad, mi vida</title>
+  <meta name="description" content="Una tarjeta de Navidad hecha con mucho amor.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 54 50H10z' fill='%231f7a4d'/%3E%3Crect x='27' y='50' width='10' height='10' fill='%238b5a2b'/%3E%3Ccircle cx='32' cy='6' r='5' fill='%23ffd34d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="sombrero-de-vaquero.png" type="image/png">
-    <title>TQM 🥰🎉🎊</title>
-    <link rel="stylesheet" href="./style.css">
+  <!-- Nieve de fondo (canvas, decorativa) -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
 
-  </head>
-    
-  <body>
-  <div id="snowflakeContainer">
-    <p class="snowflake">*</p>
-</div>
-
-<section class="contentWelcome">
-<div class="col-lg-6" id="holidayMessage">
-  <h1>¡¡Feliz<br />Año Nuevo!!</h1>
-  <h2>💕Te amo mi vida💕</h2>
-</div>
-
-<div class="col-lg-5" id="snowGlobe">
-  <img class="yourPhoto"  src="globe_mmr-edit.png">
-  <div id="photo">
-  <img src="https://touchgrove.com/images/mmr_animation.gif" />
-</div>
-</section>
-
-<section class="instructions">
-  <div class="instructionContainer">
-  <br /> <br /> <br /> <br /> <br />
-  <h3>Con la llegada del nuevo año, mis propósitos se llenan de ilusión, porque quiero crecer, soñar y enfrentar cada uno a tu lado, construyendo juntos momentos que valgan la pena y dando sentido a cada paso del camino.</h3><br /><br />
+  <!-- Guirnalda de luces -->
+  <div class="garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 70" preserveAspectRatio="none" class="garland__wire">
+      <path d="M0 10 Q 75 60 150 10 T 300 10 T 450 10 T 600 10 T 750 10 T 900 10 T 1050 10 T 1200 10" />
+    </svg>
+    <ul class="garland__bulbs"></ul>
   </div>
-  </section>
-  
-  <section class="challengeOne">
-  <div class="instructionContainer">
 
-    <p class="script"><span class="title">propósito #1: Hacerte sonreir más cada día ☺️.</span></p>
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__text">
+        <h1 class="title reveal">¡¡Feliz<br>Navidad!!</h1>
+        <p class="subtitle reveal" style="--d:.15s">
+          <svg class="icon heart-beat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+          Te amo mi vida
+          <svg class="icon heart-beat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        </p>
+
+        <!-- Cuenta regresiva a Nochebuena -->
+        <div class="countdown reveal" style="--d:.3s">
+          <p class="countdown__label" id="cd-label">Faltan para Nochebuena</p>
+          <div class="countdown__grid" id="cd-grid">
+            <div><span id="cd-d">0</span><small>días</small></div>
+            <div><span id="cd-h">00</span><small>horas</small></div>
+            <div><span id="cd-m">00</span><small>min</small></div>
+            <div><span id="cd-s">00</span><small>seg</small></div>
+          </div>
         </div>
-  </section>
-  
-  <section class="challengeTwo">
-  <div class="instructionContainer">
-<p class="script">
-<span class="title"> propósito #2: Verte más y tener muchos más recuerdos juntos 🫂.</span></p>
-  </div>
-  </section>
-  
-  <section class="challengeThree">
-  <div class="instructionContainer">
-<p class="script">
-  <span class="title">propósito #3: Ir a algun concierto 📯.</span></p>
-  </div>
-  </section>
-  
-  <section class="challengeFour">
-  <div class="instructionContainer">
-<p class="script">
- <span class="title"> propósito #4: Verte manejar nuestra primera camioneta 🛻.</span></p>
-</div>
-</section>
-<section class="challengeFive">
-  <div class="instructionContainer">
-<p class="script1">
- <span class="title">Con mucho amor </br> RJPM❤️.</span></p>
-</div>
-</section>
-    <script  src="./script.js"></script>
+      </div>
 
-  </body>
-  
+      <!-- Esfera de nieve (SVG propio) -->
+      <div class="globe-wrap reveal" style="--d:.2s">
+        <button class="globe" id="globe" type="button" aria-label="Agitar la esfera de nieve">
+          <svg viewBox="0 0 400 470" aria-hidden="true">
+            <defs>
+              <radialGradient id="g-sky" cx="50%" cy="30%" r="75%">
+                <stop offset="0" stop-color="#2b4f7a"/>
+                <stop offset="1" stop-color="#0d1f3c"/>
+              </radialGradient>
+              <linearGradient id="g-base" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e5384a"/>
+                <stop offset="1" stop-color="#a5172a"/>
+              </linearGradient>
+              <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b8860b"/>
+                <stop offset=".5" stop-color="#ffe680"/>
+                <stop offset="1" stop-color="#b8860b"/>
+              </linearGradient>
+              <clipPath id="clip-globe"><circle cx="200" cy="190" r="165"/></clipPath>
+            </defs>
+
+            <g clip-path="url(#clip-globe)">
+              <rect x="0" y="0" width="400" height="400" fill="url(#g-sky)"/>
+              <!-- estrellas -->
+              <g class="stars" fill="#fff">
+                <circle cx="110" cy="80" r="1.6"/><circle cx="160" cy="55" r="1.2"/>
+                <circle cx="250" cy="70" r="1.8"/><circle cx="300" cy="110" r="1.3"/>
+                <circle cx="90" cy="140" r="1.1"/><circle cx="215" cy="110" r="1"/>
+              </g>
+              <!-- luna -->
+              <circle cx="290" cy="80" r="20" fill="#fff6d5"/>
+              <circle cx="300" cy="74" r="18" fill="#21426b"/>
+              <!-- colinas de nieve -->
+              <path d="M20 290 Q 110 240 200 275 T 390 265 V400 H20z" fill="#dfeef7"/>
+              <path d="M10 320 Q 120 285 230 315 T 400 300 V400 H10z" fill="#ffffff"/>
+
+              <!-- cabaña -->
+              <g transform="translate(70 238)">
+                <rect x="0" y="20" width="56" height="40" fill="#8b4a2b"/>
+                <path d="M-8 22 28 -6 64 22z" fill="#fff"/>
+                <path d="M-4 22 28 -2 60 22z" fill="#5d2e1a"/>
+                <rect class="window" x="10" y="30" width="14" height="14" fill="#ffd34d"/>
+                <rect x="34" y="36" width="12" height="24" fill="#3e1e10"/>
+              </g>
+
+              <!-- árbol -->
+              <g class="tree" transform="translate(200 120)">
+                <rect x="-9" y="150" width="18" height="22" fill="#6b3f1f"/>
+                <path d="M0 0 50 60H-50z" fill="#1f7a4d"/>
+                <path d="M0 35 64 108H-64z" fill="#1a6a42"/>
+                <path d="M0 80 78 160H-78z" fill="#155a37"/>
+                <!-- nieve en ramas -->
+                <path d="M-50 60q25 -8 50 0t50 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M-64 108q32 -9 64 0t64 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <!-- esferas -->
+                <g class="ornaments">
+                  <circle cx="-18" cy="50" r="6" fill="#e5384a"/>
+                  <circle cx="20" cy="45" r="6" fill="#ffd34d"/>
+                  <circle cx="-34" cy="98" r="6" fill="#4fc3f7"/>
+                  <circle cx="8" cy="88" r="6" fill="#e5384a"/>
+                  <circle cx="40" cy="100" r="6" fill="#f48fb1"/>
+                  <circle cx="-46" cy="148" r="6" fill="#ffd34d"/>
+                  <circle cx="-8" cy="138" r="6" fill="#4fc3f7"/>
+                  <circle cx="30" cy="145" r="6" fill="#e5384a"/>
+                  <circle cx="58" cy="150" r="6" fill="#ffd34d"/>
+                </g>
+                <!-- estrella -->
+                <path class="tree-star" d="M0 -22 6 -8 21 -8 9 1 13 16 0 7 -13 16 -9 1 -21 -8 -6 -8z" fill="url(#g-gold)"/>
+              </g>
+
+              <!-- regalos bajo el árbol -->
+              <g transform="translate(232 278)">
+                <rect width="26" height="22" fill="#e5384a"/><rect x="10" width="6" height="22" fill="#ffd34d"/>
+              </g>
+              <g transform="translate(150 284)">
+                <rect width="22" height="18" fill="#4fc3f7"/><rect x="8" width="6" height="18" fill="#fff"/>
+              </g>
+
+              <!-- muñeco de nieve -->
+              <g class="snowman" transform="translate(320 262)">
+                <circle cx="0" cy="30" r="20" fill="#fff" stroke="#cfe3ef" stroke-width="2"/>
+                <circle cx="0" cy="0" r="14" fill="#fff" stroke="#cfe3ef" stroke-width="2"/>
+                <circle cx="-5" cy="-3" r="1.8" fill="#222"/><circle cx="5" cy="-3" r="1.8" fill="#222"/>
+                <path d="M0 1 12 4 0 5z" fill="#ff8a3d"/>
+                <path d="M-14 10h28" stroke="#e5384a" stroke-width="5" stroke-linecap="round"/>
+                <rect x="-11" y="-24" width="22" height="12" fill="#222"/><rect x="-16" y="-13" width="32" height="4" fill="#222"/>
+              </g>
+
+              <!-- nieve dentro de la esfera (la genera JS) -->
+              <g id="globe-snow" fill="#fff"></g>
+            </g>
+
+            <!-- vidrio -->
+            <circle cx="200" cy="190" r="165" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5"/>
+            <path d="M95 105 A 130 130 0 0 1 185 48" stroke="rgba(255,255,255,.6)" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M80 140 A 130 130 0 0 1 86 125" stroke="rgba(255,255,255,.5)" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+            <!-- base -->
+            <path d="M70 340 H330 L355 430 H45z" fill="url(#g-base)"/>
+            <rect x="40" y="425" width="320" height="22" rx="8" fill="#a5172a"/>
+            <rect x="110" y="365" width="180" height="44" rx="10" fill="#fff6e0" stroke="url(#g-gold)" stroke-width="4"/>
+            <text x="200" y="395" text-anchor="middle" class="plate-text">Navidad 2026</text>
+          </svg>
+        </button>
+        <p class="globe-hint">Toca la esfera para agitarla</p>
+      </div>
+    </section>
+
+    <!-- CARTA SELLADA: muestra "Próximamente" y se abre sola cuando el contador llega a 0 (ver script.js) -->
+    <section class="letter-section" id="carta" aria-labelledby="carta-title">
+      <!-- Estado sellado -->
+      <div class="sealed reveal" id="carta-sellada">
+        <span class="soon-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 8l-4.3 4 1.2 6L12 15l-4.9 3 1.2-6L4 8l5.6-.4z"/></svg>
+          Próximamente
+        </span>
+        <h2 id="carta-title" class="section-title">Tengo una carta para ti</h2>
+
+        <div class="envelope" id="sobre">
+          <div class="envelope__back"></div>
+          <div class="envelope__paper" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="envelope__pocket"></div>
+          <div class="envelope__flap"></div>
+          <button class="envelope__seal" id="sello" type="button" aria-label="Carta sellada hasta Nochebuena">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+          </button>
+        </div>
+
+        <p class="sealed__hint" id="carta-hint" aria-live="polite">
+          Está sellada hasta Nochebuena. Cuando el contador llegue a cero, se abrirá sola.
+        </p>
+      </div>
+
+      <!-- Carta abierta (oculta hasta que el contador llega a 0) -->
+      <article class="letter" id="mensaje" hidden>
+        <svg class="letter__holly" viewBox="0 0 64 40" aria-hidden="true">
+          <path d="M30 22C22 4 6 6 2 14c6 0 8 4 8 8 6-2 12 0 20 0z" fill="#1f7a4d"/>
+          <path d="M34 22c8-18 24-16 28-8-6 0-8 4-8 8-6-2-12 0-20 0z" fill="#155a37"/>
+          <circle cx="28" cy="24" r="5" fill="#e5384a"/><circle cx="36" cy="24" r="5" fill="#c8243a"/><circle cx="32" cy="30" r="5" fill="#e5384a"/>
+        </svg>
+        <h2 class="letter__title">Para ti, mi niña</h2>
+        <p class="letter__text">
+          Esta Navidad no necesito nada debajo del árbol, porque el mejor regalo ya lo tengo: <strong>tú</strong>.
+          Gracias por llenar mis días de luz, por cada abrazo que se siente como hogar y por hacer que todo
+          sea más bonito solo por estar a mi lado.
+        </p>
+      </article>
+    </section>
+
+    <!-- DESEOS -->
+    <section class="wishes" aria-labelledby="wishes-title">
+      <h2 id="wishes-title" class="section-title reveal">Mis deseos de Navidad</h2>
+      <!-- Fechas de desbloqueo: cámbialas en el atributo data-unlock de cada deseo (AAAA-MM-DD) -->
+      <p class="wishes__intro reveal">De aquí a Nochebuena se irá desbloqueando un deseo nuevo cada pocos días. Cuando esté listo, tócalo para descubrirlo.</p>
+      <p class="sr-only" id="wishes-status" role="status"></p>
+      <ol class="wishes__list">
+        <li class="wish reveal" data-unlock="2026-12-18">
+          <span class="wish__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/><path d="M8 14.5c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <span class="wish__num">Deseo #1</span>
+            <p class="wish__text">Verte mucho más feliz cada día, que esa sonrisa tuya nunca se apague y saber que yo soy parte de ella.</p>
+            <button class="wish__btn" type="button" hidden></button>
+          </div>
+        </li>
+        <li class="wish reveal" style="--d:.08s" data-unlock="2026-12-20">
+          <span class="wish__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <span class="wish__num">Deseo #2</span>
+            <p class="wish__text">Pasar mucho más tiempo contigo: más tardes juntos, más abrazos largos y más momentos que se vuelvan recuerdos.</p>
+            <button class="wish__btn" type="button" hidden></button>
+          </div>
+        </li>
+        <li class="wish reveal" style="--d:.16s" data-unlock="2026-12-22">
+          <span class="wish__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <span class="wish__num">Deseo #3</span>
+            <p class="wish__text">Un maratón de las películas y series que tanto nos gustan, con botanas, una cobija y tú recargada en mí.</p>
+            <button class="wish__btn" type="button" hidden></button>
+          </div>
+        </li>
+        <li class="wish reveal" style="--d:.24s" data-unlock="2026-12-24">
+          <span class="wish__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+          </span>
+          <div>
+            <span class="wish__num">Deseo #4</span>
+            <p class="wish__text">Recibir el 2027 tomados de la mano y seguir escribiendo nuestra historia.</p>
+            <button class="wish__btn" type="button" hidden></button>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- REGALO SORPRESA -->
+    <section class="gift-section" aria-labelledby="gift-title">
+      <h2 id="gift-title" class="section-title reveal">Tengo un regalo para ti</h2>
+      <button class="gift reveal" id="gift" type="button" aria-expanded="false" aria-controls="gift-msg">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g class="gift__lid">
+            <rect x="30" y="62" width="140" height="30" rx="6" fill="#e5384a"/>
+            <rect x="90" y="62" width="20" height="30" fill="#ffd34d"/>
+            <path d="M100 62c-20-30-48-22-40-6 6 10 40 6 40 6zM100 62c20-30 48-22 40-6-6 10-40 6-40 6z" fill="#ffd34d"/>
+          </g>
+          <rect x="40" y="92" width="120" height="90" rx="6" fill="#c8243a"/>
+          <rect x="90" y="92" width="20" height="90" fill="#ffd34d"/>
+        </svg>
+        <span class="gift__label">Ábrelo</span>
+      </button>
+      <div class="gift__msg" id="gift-msg" role="status" hidden>
+        <p class="gift__msg-title">Un vale por&hellip;</p>
+        <p>Abrazos ilimitados, muchos becitos y todos los días de mi vida a tu lado.</p>
+      </div>
+    </section>
+
+    <!-- FIRMA -->
+    <section class="signature reveal">
+      <p>Con mucho amor<br><span>RJPM</span></p>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
 </html>
